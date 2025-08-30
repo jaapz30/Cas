@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="nl" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cas — Windsurf trucs & tips (1–136)</title>
+<meta name="theme-color" content="#0b0f1f" id="themeColor">
+<style>
+:root{--bg:#0b0f1f; --surface:#0f1836; --card:#0f1c3f; --line:#213269; --text:#f3f6ff; --muted:#a7b8e6; --accent:#38e9ff; --accent2:#7dffbf; --radius:16px}
+:root[data-theme="light"]{--bg:#f6f8ff; --surface:#ffffff; --card:#ffffff; --line:#d8e3ff; --text:#0a1024; --muted:#5b6b8f; --accent:#005bd4; --accent2:#0a9d6c}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;line-height:1.55}
+a{color:var(--accent)}header{max-width:1180px;margin:0 auto;padding:18px 16px 0}
+h1{margin:.2rem 0 .2rem;font-size:clamp(22px,4vw,34px)}.tagline{color:var(--muted);margin:0 0 12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.tab{border:2px solid var(--line);background:var(--surface);color:var(--text);padding:8px 12px;border-radius:999px;font-size:.9rem;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--accent)}
+.controls{display:grid;gap:10px;grid-template-columns:1fr 1fr 1fr 1fr;align-items:end;margin:8px 0 0}
+@media (max-width:980px){.controls{grid-template-columns:1fr 1fr}}label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:var(--muted)}
+input,select,button{background:var(--surface);border:2px solid var(--line);color:var(--text);padding:10px 12px;border-radius:12px;outline:none}
+input:focus,select:focus,button:focus{border-color:var(--accent)}button:hover{border-color:var(--accent)}
+main{max-width:1180px;margin:10px auto 70px;padding:0 16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(1,minmax(0,1fr))}
+@media(min-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:linear-gradient(180deg,var(--card),color-mix(in oklab, var(--card), #000 4%));border:2px solid var(--line);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.10)}
+:root[data-theme="dark"] .card{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.thumb{position:relative;border-radius:12px;aspect-ratio:16/9;overflow:hidden;border:2px solid var(--line);background:#000}
+:root[data-theme="light"] .thumb{background:#e9eefb}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}.play{position:absolute;inset:auto 0 0 0;display:flex;justify-content:center;align-items:center;height:46px;background:linear-gradient(180deg,transparent, rgba(0,0,0,.35));font-weight:600}
+:root[data-theme="light"] .play{background:linear-gradient(180deg,transparent, rgba(255,255,255,.55))}
+.play a{display:inline-flex;gap:8px;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--text);text-decoration:none}
+.play a:hover{border-color:var(--accent)}
+h3{margin:.2rem 0 .1rem;font-size:1.02rem}.badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:6px;background:color-mix(in oklab, var(--surface), #000 10%);border:2px solid var(--line);color:var(--text);border-radius:999px;padding:4px 10px;font-size:.78rem}
+:root[data-theme="light"] .badge{background:color-mix(in oklab, var(--surface), #000 2%)}
+.num{font-weight:700}.small{font-size:.9rem;color:var(--muted)}
+.hidden{display:none}.container{max-width:980px;margin:0 auto;padding:0 16px 70px}
+.video{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:2px solid var(--line);background:#000;margin:10px 0}
+.btn{border:2px solid var(--line);background:var(--surface);color:var(--text);padding:8px 12px;border-radius:999px;font-size:.92rem;cursor:pointer}
+.btn:hover{border-color:var(--accent)}.counter{position:fixed;top:8px;right:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.theme{position:fixed;bottom:16px;right:16px}
+</style></head>
+<body>
+<header><h1>Cas — Windsurf trucs & tips</h1><p class="tagline">Van beginner tot pro. Supersnel met thumbnails en lazy‑load video.</p>
+<div class="tabs" role="tablist">
+<button class="tab" data-tab="all" aria-selected="true">Alles</button>
+<button class="tab" data-tab="beginner">Beginner</button>
+<button class="tab" data-tab="intermediate">Gevorderd</button>
+<button class="tab" data-tab="advanced">Advanced</button>
+<button class="tab" data-tab="expert">Expert</button>
+<button class="tab" data-tab="pro">Pro</button>
+<button class="tab" data-tab="tip">Tips</button>
+<button class="tab" data-tab="favorites">Favorieten</button>
+</div>
+<div class="controls">
+<label>Zoek <input id="q" type="search" placeholder="Zoek een trick of tip…" autocomplete="off"></label>
+<label>Categorie <select id="type"><option value="all">Alles</option><option value="trick">Trucs</option><option value="tip">Tips</option></select></label>
+<label>Niveau <select id="lvl"><option value="all">Alle</option><option value="beginner">Beginner</option><option value="intermediate">Gevorderd</option><option value="advanced">Advanced</option><option value="expert">Expert</option><option value="pro">Pro</option><option value="favorites">Favorieten</option></select></label>
+<label>Acties <button id="reset">Reset instellingen & favorieten</button></label>
+</div></header>
+<main id="list" class="grid" aria-live="polite"></main>
+<main id="detail" class="container hidden">
+<p><a href="#" id="back" class="small">← terug</a></p>
+<h2 id="dt-title">Titel</h2>
+<p class="badges"><span id="dt-num" class="badge num">#</span><span id="dt-level" class="badge"></span><span id="dt-type" class="badge"></span><span id="dt-fav" class="badge" title="Zet als favoriet">☆ Favoriet</span></p>
+<div class="video" id="dt-video"></div>
+<p><a id="yt" class="btn" target="_blank" rel="noopener">Open op YouTube</a></p>
+</main>
+<button class="btn theme" id="themeToggle" title="Schakel licht/donker">Schakel thema</button>
+<div class="counter" id="visits">0</div>
+<footer class="small"><p>Embedding kan door makers zijn uitgeschakeld. Klik dan op “Open op YouTube”.</p></footer>
+<script>const DATA = [{"num": 1, "type": "trick", "level": "beginner", "title": "Beachstart", "slug": "1-beachstart", "youtubeUrl": "https://www.youtube.com/watch?v=VdDRnHa9Ep4", "youtubeId": "VdDRnHa9Ep4"}, {"num": 2, "type": "trick", "level": "beginner", "title": "Uphaul / zeil ophalen", "slug": "2-uphaul-zeil-ophalen", "youtubeUrl": "https://www.youtube.com/watch?v=oR0CIk6QWTI", "youtubeId": "oR0CIk6QWTI"}, {"num": 3, "type": "trick", "level": "beginner", "title": "Basis-houding & balans", "slug": "3-basis-houding-balans", "youtubeUrl": "https://www.youtube.com/watch?v=wa-Fi17ZGic", "youtubeId": "wa-Fi17ZGic"}, {"num": 4, "type": "trick", "level": "beginner", "title": "Koers houden (loeven/afvallen)", "slug": "4-koers-houden-loeven-afvallen", "youtubeUrl": "https://www.youtube.com/watch?v=He-IKhCyerg", "youtubeId": "He-IKhCyerg"}, {"num": 5, "type": "trick", "level": "beginner", "title": "Noodstop / snelheid eruit", "slug": "5-noodstop-snelheid-eruit", "youtubeUrl": "https://www.youtube.com/watch?v=hgpYr-6830I", "youtubeId": "hgpYr-6830I"}, {"num": 6, "type": "trick", "level": "beginner", "title": "Boordpositie & voetwerk", "slug": "6-boordpositie-voetwerk", "youtubeUrl": "https://www.youtube.com/watch?v=OvgwI7IicD8", "youtubeId": "OvgwI7IicD8"}, {"num": 7, "type": "trick", "level": "beginner", "title": "Optuigen (downhaul/outhaul)", "slug": "7-optuigen-downhaul-outhaul", "youtubeUrl": "https://www.youtube.com/watch?v=F8njc35GkPY", "youtubeId": "F8njc35GkPY"}, {"num": 8, "type": "trick", "level": "beginner", "title": "Niet-planerende gijp (pivot)", "slug": "8-niet-planerende-gijp-pivot", "youtubeUrl": "https://www.youtube.com/watch?v=rxVCEFwcp2Q", "youtubeId": "rxVCEFwcp2Q"}, {"num": 9, "type": "trick", "level": "beginner", "title": "Overstag (tack) basis", "slug": "9-overstag-tack-basis", "youtubeUrl": "https://www.youtube.com/watch?v=L8qnUhTRZOs", "youtubeId": "L8qnUhTRZOs"}, {"num": 10, "type": "trick", "level": "beginner", "title": "Clew-first varen", "slug": "10-clew-first-varen", "youtubeUrl": "https://www.youtube.com/watch?v=hfwkuqFSEtg", "youtubeId": "hfwkuqFSEtg"}, {"num": 11, "type": "trick", "level": "beginner", "title": "Backwinded varen", "slug": "11-backwinded-varen", "youtubeUrl": "https://www.youtube.com/watch?v=ZJhlKveSz7o", "youtubeId": "ZJhlKveSz7o"}, {"num": 12, "type": "trick", "level": "beginner", "title": "Starten in lichte branding", "slug": "12-starten-in-lichte-branding", "youtubeUrl": "https://www.youtube.com/watch?v=vxbyl6O8UOY", "youtubeId": "vxbyl6O8UOY"}, {"num": 13, "type": "trick", "level": "beginner", "title": "Koers driehoeken (points of sail)", "slug": "13-koers-driehoeken-points-of-sail", "youtubeUrl": "https://www.youtube.com/watch?v=H2slQVhGb70", "youtubeId": "H2slQVhGb70"}, {"num": 14, "type": "trick", "level": "beginner", "title": "Materiaaltrim (mastvoet/giek)", "slug": "14-materiaaltrim-mastvoet-giek", "youtubeUrl": "https://www.youtube.com/watch?v=E-HWvDuaPfk", "youtubeId": "E-HWvDuaPfk"}, {"num": 15, "type": "trick", "level": "beginner", "title": "Veilig terugkomen (self rescue)", "slug": "15-veilig-terugkomen-self-rescue", "youtubeUrl": "https://www.youtube.com/watch?v=IkwKpy_JDIA", "youtubeId": "IkwKpy_JDIA"}, {"num": 16, "type": "trick", "level": "beginner", "title": "Snelheidscontrole zonder plané", "slug": "16-snelheidscontrole-zonder-plan", "youtubeUrl": "https://www.youtube.com/watch?v=hgpYr-6830I", "youtubeId": "hgpYr-6830I"}, {"num": 17, "type": "trick", "level": "beginner", "title": "Kleine draaipunten (rail)", "slug": "17-kleine-draaipunten-rail", "youtubeUrl": "https://www.youtube.com/watch?v=KXjq9cpHrU4", "youtubeId": "KXjq9cpHrU4"}, {"num": 18, "type": "trick", "level": "beginner", "title": "Kleine golfjes lezen", "slug": "18-kleine-golfjes-lezen", "youtubeUrl": "https://www.youtube.com/watch?v=m8GiEgLxqTw", "youtubeId": "m8GiEgLxqTw"}, {"num": 19, "type": "trick", "level": "beginner", "title": "Harnas in/uit", "slug": "19-harnas-in-uit", "youtubeUrl": "https://www.youtube.com/watch?v=C5ik-yWu6tQ", "youtubeId": "C5ik-yWu6tQ"}, {"num": 20, "type": "trick", "level": "beginner", "title": "Voetband-intro", "slug": "20-voetband-intro", "youtubeUrl": "https://www.youtube.com/watch?v=5c89rtjCf_k", "youtubeId": "5c89rtjCf_k"}, {"num": 21, "type": "trick", "level": "beginner", "title": "Beide voetbanden", "slug": "21-beide-voetbanden", "youtubeUrl": "https://www.youtube.com/watch?v=JhYG5vNCB4g", "youtubeId": "JhYG5vNCB4g"}, {"num": 22, "type": "trick", "level": "beginner", "title": "Downwind controle (planerend)", "slug": "22-beide-voetbanden-alternatieve-uitleg", "youtubeUrl": "https://www.youtube.com/watch?v=-rx670M-R4s", "youtubeId": "-rx670M-R4s"}, {"num": 23, "type": "trick", "level": "beginner", "title": "Hoogte lopen (upwind planerend)", "slug": "23-hoogte-lopen-upwind-planerend", "youtubeUrl": "https://www.youtube.com/watch?v=zepVEO_zMW0", "youtubeId": "zepVEO_zMW0"}, {"num": 24, "type": "trick", "level": "beginner", "title": "Downwind controle (planerend)", "slug": "24-downwind-controle-planerend", "youtubeUrl": "https://www.youtube.com/watch?v=-rx670M-R4s", "youtubeId": "-rx670M-R4s"}, {"num": 25, "type": "trick", "level": "intermediate", "title": "Waterstart (diep)", "slug": "25-waterstart-diep", "youtubeUrl": "https://www.youtube.com/watch?v=QmWnEZ-G-HE", "youtubeId": "QmWnEZ-G-HE"}, {"num": 26, "type": "trick", "level": "intermediate", "title": "Step gybe (planerend)", "slug": "26-step-gybe-planerend", "youtubeUrl": "https://www.youtube.com/watch?v=Tko4jO3YCm8", "youtubeId": "Tko4jO3YCm8"}, {"num": 27, "type": "trick", "level": "intermediate", "title": "Strap-to-strap gybe", "slug": "27-strap-to-strap-gybe", "youtubeUrl": "https://www.youtube.com/watch?v=4Qn0PmnAmGI", "youtubeId": "4Qn0PmnAmGI"}, {"num": 28, "type": "trick", "level": "intermediate", "title": "Power/Speed gybe (lage exit)", "slug": "28-power-speed-gybe-lage-exit", "youtubeUrl": "https://www.youtube.com/watch?v=VfbATiUNizI", "youtubeId": "VfbATiUNizI"}, {"num": 29, "type": "trick", "level": "intermediate", "title": "Laydown gybe", "slug": "29-laydown-gybe", "youtubeUrl": "https://www.youtube.com/watch?v=Z10heGrQ3Oc", "youtubeId": "Z10heGrQ3Oc"}, {"num": 30, "type": "trick", "level": "intermediate", "title": "Monkey gybe", "slug": "30-monkey-gybe", "youtubeUrl": "https://www.youtube.com/watch?v=D8Ryzs6TEPE", "youtubeId": "D8Ryzs6TEPE"}, {"num": 31, "type": "trick", "level": "intermediate", "title": "Duck gybe (niet-planerend)", "slug": "31-duck-gybe-niet-planerend", "youtubeUrl": "https://www.youtube.com/watch?v=CWN1G6fU2K4", "youtubeId": "CWN1G6fU2K4"}, {"num": 32, "type": "trick", "level": "intermediate", "title": "Heli tack", "slug": "32-heli-tack", "youtubeUrl": "https://www.youtube.com/watch?v=Fqas7iuGaXA", "youtubeId": "Fqas7iuGaXA"}, {"num": 33, "type": "trick", "level": "intermediate", "title": "Fast tack (klein board)", "slug": "33-fast-tack-klein-board", "youtubeUrl": "https://www.youtube.com/watch?v=SHhkPr49Bl4", "youtubeId": "SHhkPr49Bl4"}, {"num": 34, "type": "trick", "level": "intermediate", "title": "Upwind 360 (niet-planerend)", "slug": "34-upwind-360-niet-planerend", "youtubeUrl": "https://www.youtube.com/watch?v=wtztCWp_ZhE", "youtubeId": "wtztCWp_ZhE"}, {"num": 35, "type": "trick", "level": "intermediate", "title": "Downwind 360 (niet-planerend)", "slug": "35-downwind-360-niet-planerend", "youtubeUrl": "https://www.youtube.com/watch?v=MP8E82zjBqA", "youtubeId": "MP8E82zjBqA"}, {"num": 36, "type": "trick", "level": "intermediate", "title": "Sail 360 / Body 360", "slug": "36-sail-360-body-360", "youtubeUrl": "https://www.youtube.com/watch?v=h4nvTAwC4sk", "youtubeId": "h4nvTAwC4sk"}, {"num": 37, "type": "trick", "level": "intermediate", "title": "Switch-stance varen", "slug": "37-switch-stance-varen", "youtubeUrl": "https://www.youtube.com/watch?v=ATyXmUR6l5s", "youtubeId": "ATyXmUR6l5s"}, {"num": 38, "type": "trick", "level": "intermediate", "title": "Chop hop (eerste sprong)", "slug": "38-chop-hop-eerste-sprong", "youtubeUrl": "https://www.youtube.com/watch?v=CnziIlk55AA", "youtubeId": "CnziIlk55AA"}, {"num": 39, "type": "trick", "level": "intermediate", "title": "Kleine tail/nose variaties", "slug": "39-kleine-tail-nose-variaties", "youtubeUrl": "https://www.youtube.com/watch?v=FeEhvNJ8HW8", "youtubeId": "FeEhvNJ8HW8"}, {"num": 40, "type": "trick", "level": "intermediate", "title": "Carve 360 (voorbereiding)", "slug": "40-carve-360-voorbereiding", "youtubeUrl": "https://www.youtube.com/watch?v=Izy7Nv7B3jI", "youtubeId": "Izy7Nv7B3jI"}, {"num": 41, "type": "trick", "level": "intermediate", "title": "Race-start & upwind trim", "slug": "41-race-start-upwind-trim", "youtubeUrl": "https://www.youtube.com/watch?v=xdYsPsaX0P8", "youtubeId": "xdYsPsaX0P8"}, {"num": 42, "type": "trick", "level": "intermediate", "title": "Controle in hardere wind", "slug": "42-controle-in-hardere-wind", "youtubeUrl": "https://www.youtube.com/watch?v=1TuzDdLExCk", "youtubeId": "1TuzDdLExCk"}, {"num": 43, "type": "trick", "level": "intermediate", "title": "Beachstart in branding", "slug": "43-beachstart-in-branding", "youtubeUrl": "https://www.youtube.com/watch?v=KZHkcIIFVw0", "youtubeId": "KZHkcIIFVw0"}, {"num": 44, "type": "trick", "level": "intermediate", "title": "Kleine golf afrijden (swell)", "slug": "44-kleine-golf-afrijden-swell", "youtubeUrl": "https://www.youtube.com/watch?v=m8GiEgLxqTw", "youtubeId": "m8GiEgLxqTw"}, {"num": 45, "type": "trick", "level": "intermediate", "title": "Laydown tack", "slug": "45-laydown-tack", "youtubeUrl": "https://www.youtube.com/watch?v=mIeJqwjHaZw", "youtubeId": "mIeJqwjHaZw"}, {"num": 46, "type": "trick", "level": "advanced", "title": "Carve 360 (planerend afmaken)", "slug": "46-carve-360-planerend-afmaken", "youtubeUrl": "https://www.youtube.com/watch?v=Izy7Nv7B3jI", "youtubeId": "Izy7Nv7B3jI"}, {"num": 47, "type": "trick", "level": "advanced", "title": "Duck gybe (planerend)", "slug": "47-duck-gybe-planerend", "youtubeUrl": "https://www.youtube.com/watch?v=CTeuPbxblRU", "youtubeId": "CTeuPbxblRU"}, {"num": 48, "type": "trick", "level": "advanced", "title": "Race jibe met boeironding", "slug": "48-race-jibe-met-boeironding", "youtubeUrl": "https://www.youtube.com/watch?v=L9WRsQzBXP4", "youtubeId": "L9WRsQzBXP4"}, {"num": 49, "type": "trick", "level": "advanced", "title": "Carving 360 in swell", "slug": "49-carving-360-in-swell", "youtubeUrl": "https://www.youtube.com/watch?v=wcS4_vQ5sxI", "youtubeId": "wcS4_vQ5sxI"}, {"num": 50, "type": "trick", "level": "advanced", "title": "Duck tack", "slug": "50-duck-tack", "youtubeUrl": "https://www.youtube.com/watch?v=aaWmbMIPnlA", "youtubeId": "aaWmbMIPnlA"}, {"num": 51, "type": "trick", "level": "advanced", "title": "Chop hop hoog & gecontroleerd", "slug": "51-chop-hop-hoog-gecontroleerd", "youtubeUrl": "https://www.youtube.com/watch?v=VDlmFBhAh_0", "youtubeId": "VDlmFBhAh_0"}, {"num": 52, "type": "trick", "level": "advanced", "title": "Table-top (instap)", "slug": "52-table-top-instap", "youtubeUrl": "https://www.youtube.com/watch?v=KWF7nRfVqrM", "youtubeId": "KWF7nRfVqrM"}, {"num": 53, "type": "trick", "level": "advanced", "title": "Forward loop (entry)", "slug": "53-forward-loop-entry", "youtubeUrl": "https://www.youtube.com/watch?v=pF79dfFFoGo", "youtubeId": "pF79dfFFoGo"}, {"num": 54, "type": "trick", "level": "advanced", "title": "Back loop (entry)", "slug": "54-back-loop-entry", "youtubeUrl": "https://www.youtube.com/watch?v=hDRFbrSQj2c", "youtubeId": "hDRFbrSQj2c"}, {"num": 55, "type": "trick", "level": "advanced", "title": "Push loop (entry)", "slug": "55-push-loop-entry", "youtubeUrl": "https://www.youtube.com/watch?v=2YupyfNCtmU", "youtubeId": "2YupyfNCtmU"}, {"num": 56, "type": "trick", "level": "advanced", "title": "Vulcan / Air jibe", "slug": "56-vulcan-air-jibe", "youtubeUrl": "https://www.youtube.com/watch?v=x8xhZrGfnOI", "youtubeId": "x8xhZrGfnOI"}, {"num": 57, "type": "trick", "level": "advanced", "title": "Spock", "slug": "57-spock", "youtubeUrl": "https://www.youtube.com/watch?v=jwvecOv5lDw", "youtubeId": "jwvecOv5lDw"}, {"num": 58, "type": "trick", "level": "advanced", "title": "Grubby", "slug": "58-grubby", "youtubeUrl": "https://www.youtube.com/watch?v=GhrNlZ-RHa4", "youtubeId": "GhrNlZ-RHa4"}, {"num": 59, "type": "trick", "level": "advanced", "title": "Flaka", "slug": "59-flaka", "youtubeUrl": "https://www.youtube.com/watch?v=l5b0Zb8bdEQ", "youtubeId": "l5b0Zb8bdEQ"}, {"num": 60, "type": "trick", "level": "advanced", "title": "Willy Skipper", "slug": "60-willy-skipper", "youtubeUrl": "https://www.youtube.com/watch?v=Tdd9m0ZZzbo", "youtubeId": "Tdd9m0ZZzbo"}, {"num": 61, "type": "trick", "level": "advanced", "title": "Shaka (in chop/klein)", "slug": "61-shaka-in-chop-klein", "youtubeUrl": "https://www.youtube.com/watch?v=z6Dwxf56EBg", "youtubeId": "z6Dwxf56EBg"}, {"num": 62, "type": "trick", "level": "advanced", "title": "Ponch (entry)", "slug": "62-ponch-entry", "youtubeUrl": "https://www.youtube.com/watch?v=sSF80EkiXx4", "youtubeId": "sSF80EkiXx4"}, {"num": 63, "type": "trick", "level": "advanced", "title": "Wave bottom turn (frontside)", "slug": "63-wave-bottom-turn-frontside", "youtubeUrl": "https://www.youtube.com/watch?v=WDaehNazYjk", "youtubeId": "WDaehNazYjk"}, {"num": 64, "type": "trick", "level": "advanced", "title": "Top turn / cutback", "slug": "64-top-turn-cutback", "youtubeUrl": "https://www.youtube.com/watch?v=L2L6cEcKORs", "youtubeId": "L2L6cEcKORs"}, {"num": 65, "type": "trick", "level": "advanced", "title": "Aerial off-the-lip (klein)", "slug": "65-aerial-off-the-lip-klein", "youtubeUrl": "https://www.youtube.com/watch?v=RGKuh2MvhIY", "youtubeId": "RGKuh2MvhIY"}, {"num": 66, "type": "trick", "level": "advanced", "title": "Re-entry / hit-to-bottom", "slug": "66-re-entry-hit-to-bottom", "youtubeUrl": "https://www.youtube.com/watch?v=RGKuh2MvhIY", "youtubeId": "RGKuh2MvhIY"}, {"num": 67, "type": "trick", "level": "advanced", "title": "Jump gybe", "slug": "67-jump-gybe", "youtubeUrl": "https://www.youtube.com/watch?v=0JSGjGgN41Y", "youtubeId": "0JSGjGgN41Y"}, {"num": 68, "type": "trick", "level": "advanced", "title": "Clew-first waterstart & exits", "slug": "68-clew-first-waterstart-exits", "youtubeUrl": "https://www.youtube.com/watch?v=MtXnl9A3h_U", "youtubeId": "MtXnl9A3h_U"}, {"num": 69, "type": "trick", "level": "advanced", "title": "High-wind fast tack (sinky board)", "slug": "69-high-wind-fast-tack-sinky-board", "youtubeUrl": "https://www.youtube.com/watch?v=50V1WFmrhG8", "youtubeId": "50V1WFmrhG8"}, {"num": 70, "type": "trick", "level": "advanced", "title": "Downwind duck-variaties", "slug": "70-downwind-duck-variaties", "youtubeUrl": "https://www.youtube.com/watch?v=CTeuPbxblRU", "youtubeId": "CTeuPbxblRU"}, {"num": 71, "type": "trick", "level": "expert", "title": "Spock 540", "slug": "71-spock-540", "youtubeUrl": "https://www.youtube.com/watch?v=C__-RK0upVg", "youtubeId": "C__-RK0upVg"}, {"num": 72, "type": "trick", "level": "expert", "title": "Grubby 540", "slug": "72-grubby-540", "youtubeUrl": "https://www.youtube.com/watch?v=Vlp7JTA0R0M", "youtubeId": "Vlp7JTA0R0M"}, {"num": 73, "type": "trick", "level": "expert", "title": "Flaka → Flaka (double attempt)", "slug": "73-flaka-flaka-double-attempt", "youtubeUrl": "https://www.youtube.com/watch?v=8iq9U1Q9CIs", "youtubeId": "8iq9U1Q9CIs"}, {"num": 74, "type": "trick", "level": "expert", "title": "Kono", "slug": "74-kono", "youtubeUrl": "https://www.youtube.com/watch?v=p4bSYtxt2Cw", "youtubeId": "p4bSYtxt2Cw"}, {"num": 75, "type": "trick", "level": "expert", "title": "Burner", "slug": "75-burner", "youtubeUrl": "https://www.youtube.com/watch?v=sduL4nbaR6Q", "youtubeId": "sduL4nbaR6Q"}, {"num": 76, "type": "trick", "level": "expert", "title": "Culo", "slug": "76-culo", "youtubeUrl": "https://www.youtube.com/watch?v=436zh8VkzCc", "youtubeId": "436zh8VkzCc"}, {"num": 77, "type": "trick", "level": "expert", "title": "Funnel / Funnel 540", "slug": "77-funnel-funnel-540", "youtubeUrl": "https://www.youtube.com/watch?v=zBBUCfgO4Q4", "youtubeId": "zBBUCfgO4Q4"}, {"num": 78, "type": "trick", "level": "expert", "title": "(Switch) E-Slider", "slug": "78-switch-e-slider", "youtubeUrl": "https://www.youtube.com/watch?v=w0AG1VBB7c8", "youtubeId": "w0AG1VBB7c8"}, {"num": 79, "type": "trick", "level": "expert", "title": "Bob / Air Bob", "slug": "79-bob-air-bob", "youtubeUrl": "https://www.youtube.com/watch?v=gUyh5ikj5b8", "youtubeId": "gUyh5ikj5b8"}, {"num": 80, "type": "trick", "level": "expert", "title": "Shaka-varianten (one-hand/switch)", "slug": "80-shaka-varianten-one-hand-switch", "youtubeUrl": "https://www.youtube.com/watch?v=YyhVqPldcE8", "youtubeId": "YyhVqPldcE8"}, {"num": 81, "type": "trick", "level": "expert", "title": "Air Flaka", "slug": "81-air-flaka", "youtubeUrl": "https://www.youtube.com/watch?v=9R4ieTx28a0", "youtubeId": "9R4ieTx28a0"}, {"num": 82, "type": "trick", "level": "expert", "title": "Skopu", "slug": "82-skopu", "youtubeUrl": "https://www.youtube.com/watch?v=V4N09AwBiyI", "youtubeId": "V4N09AwBiyI"}, {"num": 83, "type": "trick", "level": "expert", "title": "Ponch 360", "slug": "83-ponch-360", "youtubeUrl": "https://www.youtube.com/watch?v=sSF80EkiXx4", "youtubeId": "sSF80EkiXx4"}, {"num": 84, "type": "trick", "level": "expert", "title": "Goiter", "slug": "84-goiter", "youtubeUrl": "https://www.youtube.com/watch?v=-UX9TIUIFIY", "youtubeId": "-UX9TIUIFIY"}, {"num": 85, "type": "trick", "level": "expert", "title": "Taka", "slug": "85-taka", "youtubeUrl": "https://www.youtube.com/watch?v=bHC2uwHLACI", "youtubeId": "bHC2uwHLACI"}, {"num": 86, "type": "trick", "level": "expert", "title": "Wave 360 (in de pocket)", "slug": "86-wave-360-in-de-pocket", "youtubeUrl": "https://www.youtube.com/watch?v=2Vj0c4idACA", "youtubeId": "2Vj0c4idACA"}, {"num": 87, "type": "trick", "level": "expert", "title": "Stalled forward", "slug": "87-stalled-forward", "youtubeUrl": "https://www.youtube.com/watch?v=02KmSt96dmg", "youtubeId": "02KmSt96dmg"}, {"num": 88, "type": "trick", "level": "expert", "title": "Tweaked push loop", "slug": "88-tweaked-push-loop", "youtubeUrl": "https://www.youtube.com/watch?v=-dOKFhqOeiE", "youtubeId": "-dOKFhqOeiE"}, {"num": 89, "type": "trick", "level": "expert", "title": "One-hand/one-foot back loop", "slug": "89-one-hand-one-foot-back-loop", "youtubeUrl": "https://www.youtube.com/watch?v=cFs3dbLemCc", "youtubeId": "cFs3dbLemCc"}, {"num": 90, "type": "trick", "level": "expert", "title": "Shifty", "slug": "90-shifty", "youtubeUrl": "https://www.youtube.com/watch?v=7MSK25-Qvpc", "youtubeId": "7MSK25-Qvpc"}, {"num": 91, "type": "trick", "level": "expert", "title": "Push-forward (combo)", "slug": "91-push-forward-combo", "youtubeUrl": "https://www.youtube.com/watch?v=5lvYlzynpnA", "youtubeId": "5lvYlzynpnA"}, {"num": 92, "type": "trick", "level": "expert", "title": "Double Spock", "slug": "92-double-spock", "youtubeUrl": "https://www.youtube.com/watch?v=39TvpvXH5oY", "youtubeId": "39TvpvXH5oY"}, {"num": 93, "type": "trick", "level": "expert", "title": "Double Culo", "slug": "93-double-culo", "youtubeUrl": "https://www.youtube.com/watch?v=v7gOIT5aTjo", "youtubeId": "v7gOIT5aTjo"}, {"num": 94, "type": "trick", "level": "expert", "title": "Double Kono", "slug": "94-double-kono", "youtubeUrl": "https://www.youtube.com/watch?v=0TJPMIeKvUY", "youtubeId": "0TJPMIeKvUY"}, {"num": 95, "type": "trick", "level": "expert", "title": "Burner 900 / grote rotaties", "slug": "95-burner-900-grote-rotaties", "youtubeUrl": "https://www.youtube.com/watch?v=PZgl_anPxGQ", "youtubeId": "PZgl_anPxGQ"}, {"num": 96, "type": "trick", "level": "expert", "title": "Air Skopu", "slug": "96-air-skopu", "youtubeUrl": "https://www.youtube.com/watch?v=A8kiCDJEgR0", "youtubeId": "A8kiCDJEgR0"}, {"num": 97, "type": "trick", "level": "expert", "title": "Kabikuchi", "slug": "97-kabikuchi", "youtubeUrl": "https://www.youtube.com/watch?v=A5FBOexX384", "youtubeId": "A5FBOexX384"}, {"num": 98, "type": "trick", "level": "expert", "title": "Goiter → taka", "slug": "98-goiter-taka", "youtubeUrl": "https://www.youtube.com/watch?v=bHC2uwHLACI", "youtubeId": "bHC2uwHLACI"}, {"num": 99, "type": "trick", "level": "expert", "title": "Pasko", "slug": "99-pasko", "youtubeUrl": "https://www.youtube.com/watch?v=ETkPPJ08g6I", "youtubeId": "ETkPPJ08g6I"}, {"num": 100, "type": "trick", "level": "expert", "title": "Cheese roll", "slug": "100-cheese-roll", "youtubeUrl": "https://www.youtube.com/watch?v=Qz6CcnOVOjc", "youtubeId": "Qz6CcnOVOjc"}, {"num": 101, "type": "trick", "level": "pro", "title": "Double Forward Loop", "slug": "101-double-forward-loop", "youtubeUrl": "https://www.youtube.com/watch?v=QYEosocyx5c", "youtubeId": "QYEosocyx5c"}, {"num": 102, "type": "trick", "level": "pro", "title": "Double Back Loop", "slug": "102-double-back-loop", "youtubeUrl": "https://www.youtube.com/watch?v=z9voHj2xRFk", "youtubeId": "z9voHj2xRFk"}, {"num": 103, "type": "trick", "level": "pro", "title": "Push Table-top variaties", "slug": "103-push-table-top-variaties", "youtubeUrl": "https://www.youtube.com/watch?v=KWF7nRfVqrM", "youtubeId": "KWF7nRfVqrM"}, {"num": 104, "type": "trick", "level": "pro", "title": "Massive Stalled Forwards", "slug": "104-massive-stalled-forwards", "youtubeUrl": "https://www.youtube.com/watch?v=UqfP6O_r6HM", "youtubeId": "UqfP6O_r6HM"}, {"num": 105, "type": "trick", "level": "pro", "title": "Shifty 360 / Shifty-Shaka", "slug": "105-shifty-360-shifty-shaka", "youtubeUrl": "https://www.youtube.com/watch?v=7MSK25-Qvpc", "youtubeId": "7MSK25-Qvpc"}, {"num": 106, "type": "trick", "level": "pro", "title": "Goiter → Taka → 360 combo", "slug": "106-goiter-taka-360-combo", "youtubeUrl": "https://www.youtube.com/watch?v=CA2ekJbZxS4", "youtubeId": "CA2ekJbZxS4"}, {"num": 107, "type": "trick", "level": "pro", "title": "Triple freestyle combo (Flaka→Shaka→Flaka)", "slug": "107-triple-freestyle-combo-flaka-shaka-flaka", "youtubeUrl": "https://www.youtube.com/watch?v=MYRdezb84bM", "youtubeId": "MYRdezb84bM"}, {"num": 108, "type": "trick", "level": "pro", "title": "Mega-loop varianten", "slug": "108-mega-loop-varianten", "youtubeUrl": "https://www.youtube.com/watch?v=CMNIOeYhFD0", "youtubeId": "CMNIOeYhFD0"}, {"num": 109, "type": "trick", "level": "pro", "title": "Spin-combo’s 720/900", "slug": "109-spin-combo-s-720-900", "youtubeUrl": "https://www.youtube.com/watch?v=1Nl7x8EpjtY", "youtubeId": "1Nl7x8EpjtY"}, {"num": 110, "type": "trick", "level": "pro", "title": "Big-air wave combo (mast-high)", "slug": "110-big-air-wave-combo-mast-high", "youtubeUrl": "https://www.youtube.com/watch?v=NuLFvfVLQ5Q", "youtubeId": "NuLFvfVLQ5Q"}, {"num": 111, "type": "tip", "level": "tip", "title": "Zeil optuigen basis (downhaul/outhaul)", "slug": "111-zeil-optuigen-basis-downhaul-outhaul", "youtubeUrl": "https://www.youtube.com/watch?v=F8njc35GkPY", "youtubeId": "F8njc35GkPY"}, {"num": 112, "type": "tip", "level": "tip", "title": "Zeil trimmen (power/loose leech)", "slug": "112-zeil-trimmen-power-loose-leech", "youtubeUrl": "https://www.youtube.com/watch?v=1TuzDdLExCk", "youtubeId": "1TuzDdLExCk"}, {"num": 113, "type": "tip", "level": "tip", "title": "Vin-keuze (lengte & vorm)", "slug": "113-vin-keuze-lengte-vorm", "youtubeUrl": "https://www.youtube.com/watch?v=GSho5wTJ6qg", "youtubeId": "GSho5wTJ6qg"}, {"num": 114, "type": "tip", "level": "tip", "title": "Board-keuze (volume & shape)", "slug": "114-board-keuze-volume-shape", "youtubeUrl": "https://www.youtube.com/watch?v=trEwl7Bcwa4", "youtubeId": "trEwl7Bcwa4"}, {"num": 115, "type": "tip", "level": "tip", "title": "Mastvoetpositie (baseplate)", "slug": "115-mastvoetpositie-baseplate", "youtubeUrl": "https://www.youtube.com/watch?v=E-HWvDuaPfk", "youtubeId": "E-HWvDuaPfk"}, {"num": 116, "type": "tip", "level": "tip", "title": "Giekhoogte instellen", "slug": "116-giekhoogte-instellen", "youtubeUrl": "https://www.youtube.com/watch?v=653gDymtFNo", "youtubeId": "653gDymtFNo"}, {"num": 117, "type": "tip", "level": "tip", "title": "Downhaul tips (loose leech herkennen)", "slug": "117-downhaul-tips-loose-leech-herkennen", "youtubeUrl": "https://www.youtube.com/watch?v=e8yMAY2CJLQ", "youtubeId": "e8yMAY2CJLQ"}, {"num": 118, "type": "tip", "level": "tip", "title": "Outhaul variaties", "slug": "118-outhaul-variaties", "youtubeUrl": "https://www.youtube.com/watch?v=DzqiJl8fumU", "youtubeId": "DzqiJl8fumU"}, {"num": 119, "type": "tip", "level": "tip", "title": "Hoe ga ik harder varen?", "slug": "119-hoe-ga-ik-harder-varen", "youtubeUrl": "https://www.youtube.com/watch?v=l8_HlK2_HyU", "youtubeId": "l8_HlK2_HyU"}, {"num": 120, "type": "tip", "level": "tip", "title": "Hoe controleer ik hoogte lopen?", "slug": "120-hoe-controleer-ik-hoogte-lopen", "youtubeUrl": "https://www.youtube.com/watch?v=zepVEO_zMW0", "youtubeId": "zepVEO_zMW0"}, {"num": 121, "type": "tip", "level": "tip", "title": "Hoe vaar ik relaxter in chop?", "slug": "121-hoe-vaar-ik-relaxter-in-chop", "youtubeUrl": "https://www.youtube.com/watch?v=cFs9RmvLdFo", "youtubeId": "cFs9RmvLdFo"}, {"num": 122, "type": "tip", "level": "tip", "title": "Hoe gebruik ik mijn trapeze optimaal?", "slug": "122-hoe-gebruik-ik-mijn-trapeze-optimaal", "youtubeUrl": "https://www.youtube.com/watch?v=EPChlSAUCN8", "youtubeId": "EPChlSAUCN8"}, {"num": 123, "type": "tip", "level": "tip", "title": "Voetbanden beter gebruiken", "slug": "123-voetbanden-beter-gebruiken", "youtubeUrl": "https://www.youtube.com/watch?v=JhYG5vNCB4g", "youtubeId": "JhYG5vNCB4g"}, {"num": 124, "type": "tip", "level": "tip", "title": "Hoe start ik in vlagerige wind?", "slug": "124-hoe-start-ik-in-vlagerige-wind", "youtubeUrl": "https://www.youtube.com/watch?v=ygjlLtpCsY0", "youtubeId": "ygjlLtpCsY0"}, {"num": 125, "type": "tip", "level": "tip", "title": "Upwind vs. downwind tips", "slug": "125-upwind-vs-downwind-tips", "youtubeUrl": "https://www.youtube.com/watch?v=He-IKhCyerg", "youtubeId": "He-IKhCyerg"}, {"num": 126, "type": "tip", "level": "tip", "title": "Wat te doen bij teveel wind", "slug": "126-wat-te-doen-bij-teveel-wind", "youtubeUrl": "https://www.youtube.com/watch?v=3ZKSpC5oD7M", "youtubeId": "3ZKSpC5oD7M"}, {"num": 127, "type": "tip", "level": "tip", "title": "Wat te doen bij te weinig wind", "slug": "127-wat-te-doen-bij-te-weinig-wind", "youtubeUrl": "https://www.youtube.com/watch?v=nBdWc6EUX-k", "youtubeId": "nBdWc6EUX-k"}, {"num": 128, "type": "tip", "level": "tip", "title": "Wat neem ik mee op het water?", "slug": "128-wat-neem-ik-mee-op-het-water", "youtubeUrl": "https://www.youtube.com/watch?v=spmCA4MWds4", "youtubeId": "spmCA4MWds4"}, {"num": 129, "type": "tip", "level": "tip", "title": "Waar let ik op bij een nieuwe spot?", "slug": "129-waar-let-ik-op-bij-een-nieuwe-spot", "youtubeUrl": "https://www.youtube.com/watch?v=eIt70DfNPoQ", "youtubeId": "eIt70DfNPoQ"}, {"num": 130, "type": "tip", "level": "tip", "title": "Golf lezen & timing", "slug": "130-golf-lezen-timing", "youtubeUrl": "https://www.youtube.com/watch?v=m8GiEgLxqTw", "youtubeId": "m8GiEgLxqTw"}, {"num": 131, "type": "tip", "level": "tip", "title": "Valtechniek", "slug": "131-valtechniek", "youtubeUrl": "https://www.youtube.com/watch?v=Y0lUoga4JQQ", "youtubeId": "Y0lUoga4JQQ"}, {"num": 132, "type": "tip", "level": "tip", "title": "Zeil op- en aftuigen zonder schade", "slug": "132-zeil-op-en-aftuigen-zonder-schade", "youtubeUrl": "https://www.youtube.com/watch?v=tTS-9gEgf14", "youtubeId": "tTS-9gEgf14"}, {"num": 133, "type": "tip", "level": "tip", "title": "Mastdelen schoonhouden", "slug": "133-mastdelen-schoonhouden", "youtubeUrl": "https://www.youtube.com/watch?v=RU7PPZ5qDyA", "youtubeId": "RU7PPZ5qDyA"}, {"num": 134, "type": "tip", "level": "tip", "title": "Giek & voetbanden controleren", "slug": "134-giek-voetbanden-controleren", "youtubeUrl": "https://www.youtube.com/watch?v=NnU8hzvDF_c", "youtubeId": "NnU8hzvDF_c"}, {"num": 135, "type": "tip", "level": "tip", "title": "Vin beschermen bij transport", "slug": "135-vin-beschermen-bij-transport", "youtubeUrl": "https://www.youtube.com/watch?v=wLGKzQV07rY", "youtubeId": "wLGKzQV07rY"}, {"num": 136, "type": "tip", "level": "tip", "title": "Board juist opbergen", "slug": "136-board-juist-opbergen", "youtubeUrl": "https://www.youtube.com/watch?v=NDCDZPFYrEM", "youtubeId": "NDCDZPFYrEM"}];;;
+const KEY = 'cas_windsurf_settings_v1';
+const FKEY = 'cas_windsurf_favorites_v1';
+const TKEY = 'cas_windsurf_theme_v1';
+const list = document.getElementById('list');
+const detail = document.getElementById('detail');
+const q = document.getElementById('q');
+const typeSel = document.getElementById('type');
+const lvl = document.getElementById('lvl');
+const tabs = document.querySelectorAll('.tab');
+const resetBtn = document.getElementById('reset');
+const themeBtn = document.getElementById('themeToggle');
+const themeColorMeta = document.getElementById('themeColor');
+
+// Theme load/apply
+(function(){
+  let saved = localStorage.getItem(TKEY);
+  if(!saved){
+    const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    saved = prefersLight ? 'light' : 'dark';
+    localStorage.setItem(TKEY, saved);
+  }
+  document.documentElement.setAttribute('data-theme', saved);
+  themeColorMeta.setAttribute('content', saved==='light' ? '#ffffff' : '#0b0f1f');
+})();
+themeBtn.addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur==='light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem(TKEY, next);
+  themeColorMeta.setAttribute('content', next==='light' ? '#ffffff' : '#0b0f1f');
+});
+
+let favorites = new Set(JSON.parse(localStorage.getItem(FKEY) || '[]'));
+let settings = Object.assign({tab:'all', type:'all', lvl:'all', q:''}, JSON.parse(localStorage.getItem(KEY)||'{}'));
+q.value = settings.q; typeSel.value = settings.type; lvl.value = settings.lvl;
+tabs.forEach(b=>{ b.setAttribute('aria-selected', b.dataset.tab===settings.tab ? 'true':'false'); });
+let activeTab = settings.tab || 'all';
+
+function saveSettings(){ localStorage.setItem(KEY, JSON.stringify({tab:activeTab, type:typeSel.value, lvl:lvl.value, q:q.value})); }
+function saveFavorites(){ localStorage.setItem(FKEY, JSON.stringify(Array.from(favorites))); }
+
+tabs.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    tabs.forEach(b=>b.setAttribute('aria-selected','false'));
+    btn.setAttribute('aria-selected','true');
+    activeTab = btn.dataset.tab;
+    render(); window.scrollTo({top:0,behavior:'smooth'}); saveSettings();
+  });
+});
+
+function ytThumb(id){ return 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'; }
+function ytEmbed(id){ return 'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0'; }
+function favStar(on){ return on ? '★' : '☆'; }
+
+function card(item){
+  const isFav = favorites.has(item.slug);
+  const lvlBadge = item.type==='tip' ? 'Tip' : (item.level[0].toUpperCase()+item.level.slice(1));
+  return `<article class="card">
+    <div class="thumb">
+      <img loading="lazy" src="${ytThumb(item.youtubeId)}" alt="${item.title} thumbnail">
+      <div class="play"><a href="#${item.slug}" data-slug="${item.slug}">▶︎ Bekijken</a></div>
+    </div>
+    <div class="badges">
+      <span class="badge num">#${item.num}</span>
+      <span class="badge">${lvlBadge}</span>
+      ${item.type==='tip' ? '<span class="badge">Tip</span>' : ''}
+      <span class="badge" data-fav="${item.slug}" title="Zet als favoriet">${favStar(isFav)}</span>
+    </div>
+    <h3><a href="#${item.slug}" data-slug="${item.slug}">${item.title}</a></h3>
+    <p class="small"><a href="${item.youtubeUrl}" target="_blank" rel="noopener">YouTube-link</a></p>
+  </article>`;
+}
+
+function filterItems(){
+  const term = (q.value||'').toLowerCase();
+  const type = typeSel.value;
+  const level = lvl.value;
+  return DATA.filter(x =>
+    (activeTab==='all' || (activeTab==='tip' ? x.type==='tip' : (activeTab==='favorites' ? favorites.has(x.slug) : (x.type==='trick' && x.level===activeTab)))) &&
+    (type==='all'||x.type===type) &&
+    (level==='all'||(level==='favorites' ? favorites.has(x.slug) : (x.type==='trick' && x.level===level) || (x.type==='tip' && level==='all'))) &&
+    (!term || (x.title.toLowerCase().includes(term) || String(x.num).includes(term)))
+  ).sort((a,b)=>a.num-b.num);
+}
+
+function render(){
+  const items = filterItems();
+  list.innerHTML = items.map(card).join('') || '<p class="small">Geen resultaten.</p>';
+}
+render();
+
+q.addEventListener('input', ()=>{ render(); saveSettings(); });
+typeSel.addEventListener('change', ()=>{ render(); saveSettings(); });
+lvl.addEventListener('change', ()=>{ render(); saveSettings(); });
+
+document.addEventListener('click', e=>{
+  const favBtn = e.target.closest('[data-fav]');
+  if(favBtn){
+    const id = favBtn.getAttribute('data-fav');
+    if(favorites.has(id)) favorites.delete(id); else favorites.add(id);
+    saveFavorites();
+    favBtn.textContent = favStar(favorites.has(id));
+    return;
+  }
+  const a = e.target.closest('a[data-slug]');
+  if(a){ e.preventDefault(); location.hash = a.dataset.slug; }
+});
+
+function show(slug){
+  const t = DATA.find(x=>x.slug===slug);
+  if(!t) return;
+  document.getElementById('dt-title').textContent = t.title;
+  document.getElementById('dt-num').textContent = '#'+t.num;
+  document.getElementById('dt-level').textContent = t.type==='tip' ? 'Tip' : (t.level[0].toUpperCase()+t.level.slice(1));
+  document.getElementById('dt-type').textContent = t.type==='tip' ? 'Tip' : 'Truc';
+  const favEl = document.getElementById('dt-fav');
+  const isFav = favorites.has(t.slug);
+  favEl.textContent = favStar(isFav)+' Favoriet';
+  favEl.onclick = function(){
+    if(favorites.has(t.slug)) favorites.delete(t.slug); else favorites.add(t.slug);
+    saveFavorites();
+    favEl.textContent = favStar(favorites.has(t.slug))+' Favoriet';
+    render();
+  };
+  const box = document.getElementById('dt-video');
+  box.innerHTML = `<div class="thumb">
+    <img src="${ytThumb(t.youtubeId)}" alt="${t.title}">
+    <div class="play"><a id="play" href="#">▶︎ Speel video</a></div>
+  </div>`;
+  document.getElementById('yt').href = t.youtubeUrl;
+  list.classList.add('hidden'); detail.classList.remove('hidden');
+  const play = document.getElementById('play');
+  play.addEventListener('click', e=>{ e.preventDefault(); box.innerHTML = '<iframe loading="lazy" src="'+ytEmbed(t.youtubeId)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%;height:100%;border:0"></iframe>'; });
+}
+
+document.getElementById('back').addEventListener('click', e=>{ e.preventDefault(); location.hash=''; list.classList.remove('hidden'); detail.classList.add('hidden'); });
+
+window.addEventListener('hashchange', ()=>{
+  const s = location.hash.replace('#','');
+  if(s){ show(s); } else { list.classList.remove('hidden'); detail.classList.add('hidden'); }
+});
+if(location.hash){ show(location.hash.slice(1)); }
+
+resetBtn.addEventListener('click', ()=>{
+  if(confirm('Weet je zeker dat je alle instellingen en favorieten wilt resetten?')){
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(FKEY);
+    favorites = new Set();
+    q.value=''; typeSel.value='all'; lvl.value='all';
+    tabs.forEach(b=>b.setAttribute('aria-selected', b.dataset.tab==='all' ? 'true':'false'));
+    activeTab='all';
+    render();
+    alert('Favorieten en instellingen gereset.');
+  }
+});
+
+// Counter
+(function(){
+  var counterEl = document.getElementById('visits');
+  var ns = 'cas-windsurf-'+(location.host||'local');
+  var url = 'https://api.countapi.xyz/hit/'+encodeURIComponent(ns)+'/visits';
+  try{
+    fetch(url,{mode:'cors'}).then(function(r){
+      if(!r.ok) throw new Error('CountAPI failed');
+      return r.json();
+    }).then(function(data){
+      counterEl.textContent = (data && (data.value||data.count)) || '1';
+    }).catch(function(){
+      var k='visit_count'; var v=parseInt(localStorage.getItem(k)||'0',10)+1;
+      localStorage.setItem(k, String(v)); counterEl.textContent=String(v);
+    });
+  }catch(e){
+    var k='visit_count'; var v=parseInt(localStorage.getItem(k)||'0',10)+1;
+    localStorage.setItem(k, String(v)); counterEl.textContent=String(v);
+  }
+})();
+</script></body></html>
